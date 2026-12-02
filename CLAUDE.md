@@ -23,7 +23,11 @@
 >   inconnue dont la clé souple ou l'empreinte existe depuis moins de 30 jours est écartée
 >   (`doublons_ecartes` dans le rapport). Stage détecté dans la description d'un CDI/CDD :
 >   rejet `STAGE_CONVENTIONNE`. Cabinets (`filtres.employeurs.cabinets`) : signal seulement.
-> * Toutes les dates en base sont en UTC ; le planning raisonne en heure de Paris.
+> * Fraîcheur (02/12) : 72 h au plus pour les sources privées ; sources publiques
+  (`filtres.sources_publiques`) jusqu'à 45 jours, mais rejet `DATE_LIMITE_PROCHE` si la date
+  limite tombe dans moins de 5 jours. `ajouter_lignes` agrandit l'onglet avant de relire
+  (panne de l'onglet Veille du 25/11 au 02/12 : grille pleine, HTTP 400).
+* Toutes les dates en base sont en UTC ; le planning raisonne en heure de Paris.
 > * APEC répond 403 depuis le 1er octobre 2026 : retirée, ne pas chercher à contourner.
 > * Tests : `pytest -q --cov` (seuil 90 %), lint : `ruff check src tests`.
 > * Pas d'accès réseau aux sites depuis l'espace de Claude : les essais réels passent par

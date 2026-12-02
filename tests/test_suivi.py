@@ -56,6 +56,19 @@ def test_onglet_veille_cree_puis_complete():
     assert "Veille" not in t.onglets                         # le vrai onglet n'est pas créé en essai
 
 
+def test_onglet_veille_plein_agrandi_avant_lecture():
+    # Régression du 25/11 : onglet rempli jusqu'à sa dernière ligne, la relecture de contrôle
+    # dépassait la grille (HTTP 400) et plus rien n'était écrit.
+    t = tableur()
+    s = suivi(t, mode="essai")
+    s.ajouter_a_veille([ligne_veille()], QUAND)
+    t.onglets["Veille (essai)"]["nb_lignes"] = 2
+    assert s.ajouter_a_veille([ligne_veille(cle="k2", titre="Data Analyst"),
+                               ligne_veille(cle="k3", titre="Analytics Engineer")], QUAND) == 2
+    assert t.cellule("Veille (essai)", 4, "F") == "Analytics Engineer"
+    assert t.onglets["Veille (essai)"]["nb_lignes"] > 4
+
+
 def test_transfert_sans_doublon_ni_ecrasement():
     t = tableur()
     s = suivi(t)

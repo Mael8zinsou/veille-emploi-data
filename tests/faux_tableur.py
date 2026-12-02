@@ -53,6 +53,9 @@ class FauxTableur:
     def get(self, url, params=None):
         if "/values/" in url:
             o, l1, l2, c1, c2 = self._plage(url.split("/values/")[-1])
+            if l2 >= o["nb_lignes"]:   # comme l'API : lire au-delà de la grille est refusé
+                return Reponse(400, {"error": {"message": "exceeds grid limits"}},
+                               text=f"Range exceeds grid limits. Max rows: {o['nb_lignes']}")
             valeurs = []
             for i in range(l1, l2 + 1):
                 ligne = [o["lignes"].get(i, {}).get(j, "") for j in range(c1, c2 + 1)]

@@ -1,8 +1,15 @@
 # Règles de normalisation et filtres éliminatoires (cahier des charges § 3 et § 6.1).
 # Tous les motifs s'écrivent sans accents, en minuscules. Comparaison mot à mot.
 
-# Une offre plus ancienne est rejetée (motif trop_ancienne).
-fraicheur_max_jours: 7
+# Une offre plus ancienne est rejetée (motif trop_ancienne). Décision du 02/12 : 72 h au plus,
+# au-delà les recruteurs privés ont déjà leurs candidats.
+fraicheur_max_jours: 3
+# Sources publiques (Choisir le service public) : pas de règle des 72 h, les offres restent
+# ouvertes des semaines. On garde ce plafond large et on écarte celles dont la date limite
+# tombe dans moins de `date_limite_min_jours` jours (motif date_limite_proche).
+sources_publiques: [service_public]
+fraicheur_max_jours_public: 45
+date_limite_min_jours: 5
 
 # Durée minimale d'un CDD ou d'une mission d'intérim, quand la source la donne.
 duree_min_mois: 3   # décision du 26/10 (annotation : deux CDD courts retenus)

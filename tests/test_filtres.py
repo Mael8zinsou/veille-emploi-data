@@ -16,6 +16,24 @@ def motif(config, **kw):
     return r[0] if r else None
 
 
+def test_fraicheur_72h_prive(config):
+    assert motif(config, date_publication="2026-10-23") is None            # 3 jours
+    assert motif(config, date_publication="2026-10-22") == Motif.TROP_ANCIENNE
+
+
+def test_fraicheur_publique_et_date_limite(config):
+    from src.models import Candidature, ModeCandidature
+    vieille = {"source": "service_public", "date_publication": "2026-10-01"}
+    assert motif(config, **vieille) is None                                  # 25 jours : gardée
+    assert motif(config, source="service_public", date_publication="2026-09-01") == Motif.TROP_ANCIENNE
+
+    def limite(d):
+        return Candidature(mode=ModeCandidature.SITE, date_limite=d)
+    assert motif(config, **vieille, candidature=limite("2026-10-30")) == Motif.DATE_LIMITE_PROCHE  # 4 jours
+    assert motif(config, **vieille, candidature=limite("2026-10-31")) is None                       # 5 jours
+    assert motif(config, candidature=limite("2026-10-27")) is None          # privé : pas de règle de date limite
+
+
 def test_offre_ordinaire_gardee(config):
     assert motif(config) is None
 

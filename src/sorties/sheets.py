@@ -124,15 +124,14 @@ class ClientSheets:
         fin = debut + len(lignes) - 1
         largeur = max(len(lg) for lg in lignes)
         derniere_col = chr(ord("A") + largeur - 1)
+        detail = self.onglets_detail()[onglet]
+        # Agrandir AVANT de relire la plage : lire au-delà de la grille rend une erreur 400
+        # (« exceeds grid limits »), ce qui a bloqué l'onglet Veille du 25/11 au 02/12.
+        if fin > detail["lignes"]:
+            self._lot([{"appendDimension": {"sheetId": detail["id"], "dimension": "ROWS",
+                                            "length": fin - detail["lignes"] + 500}}])
         if any(any(str(v).strip() for v in lg) for lg in self.lire(f"'{onglet}'!A{debut}:{derniere_col}{fin}", "FORMULA")):
             raise ErreurSheets(f"{onglet} : les lignes {debut} à {fin} ne sont pas vides, rien n'est écrit")
-        detail = self.onglets_detail()[onglet]
-        requetes: list[dict] = []
-        if fin > detail["lignes"]:
-            requetes.append({"appendDimension": {"sheetId": detail["id"], "dimension": "ROWS",
-                                                 "length": fin - detail["lignes"] + 500}})
-        if requetes:
-            self._lot(requetes)
         self._ecrire(f"'{onglet}'!A{debut}", lignes)
         if cases_a_cocher is not None:
             self._lot([{"setDataValidation": {

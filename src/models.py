@@ -56,6 +56,7 @@ class Motif(StrEnum):
     CERTIFICATION_EXIGEE = "certification_exigee"
     DUREE_TROP_COURTE = "duree_trop_courte"
     TROP_ANCIENNE = "trop_ancienne"
+    DATE_LIMITE_PROCHE = "date_limite_proche"
 
 
 class ModeCandidature(StrEnum):
