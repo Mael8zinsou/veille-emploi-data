@@ -65,3 +65,27 @@ def test_colonne_cv(tmp_path):
     assert t.cellule("Liste du matin", 2, "J") == "compte HelloWork ; lettre demandée"
     s.ajouter_liste([lm.Choix(ligne(cle="k2"), lm.PRETE)], LUNDI_9H)       # en-tête déjà là : pas réécrit
     assert t.cellule("Liste du matin", 1, "R") == "CV"
+
+
+def test_signal_date_de_publication():
+    assert "publiée le 25/10" in signaux_offre(offre())
+    assert not any(s.startswith("publiée le") for s in signaux_offre(offre(date_publication="")))
+
+
+@pytest.mark.parametrize("entreprise, attendu", [
+    ("Ministère des armées - Civils de la Défense", True),
+    ("Agence ministérielle pour l'intelligence artificielle de défense (AMIAD)", True),
+    ("Direction nationale du renseignement et des enquêtes douanières (DNRED)", True),
+    ("Doctolib", False),
+    ("Commissariat Général au Développement Durable (CGDD)", False),
+])
+def test_signal_nationalite(config, entreprise, attendu):
+    from src.filtres import normaliser_offre
+    o = normaliser_offre(offre(entreprise=entreprise), config)
+    assert any(s.startswith("nationalité française probable") for s in signaux_offre(o)) is attendu
+
+
+def test_nationalite_dans_les_ecarts():
+    s = "nationalité française probable (défense, renseignement) : à vérifier"
+    assert s in lm.ecarts({"signaux": [s, "publiée le 01/12"]})
+    assert "publiée le 01/12" not in lm.ecarts({"signaux": ["publiée le 01/12"]})

@@ -95,7 +95,7 @@ def ecarts(o: dict) -> list[str]:
     sortie = [f"{n} {p:+d}" for n, p in (o.get("composantes") or []) if p < 0]
     deja = {s.rsplit(" ", 1)[0] for s in sortie}
     for s in o.get("signaux") or []:
-        libelle = _SIGNAUX_ECARTS.get(s) or (s if s.startswith("le texte demande") else None)
+        libelle = _SIGNAUX_ECARTS.get(s) or (s if s.startswith(("le texte demande", "nationalité")) else None)
         if libelle and libelle not in deja:
             sortie.append(libelle)
             deja.add(libelle)

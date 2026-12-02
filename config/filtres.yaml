@@ -401,6 +401,20 @@ employeurs:
     - harnham
     - urban linker
     - hiresweet
+  # Employeurs de la défense, du renseignement ou de la souveraineté : postes souvent fermés aux
+  # contractuels étrangers (DNRED, réponse écrite du 26/11). Signal seulement, pas de rejet :
+  # certains postes de la défense restent ouverts, à vérifier avant de candidater.
+  nationalite_restreinte:
+    - ministere des armees
+    - civils de la defense
+    - amiad
+    - intelligence artificielle de defense
+    - direction generale de l armement
+    - dgsi
+    - dgse
+    - dnred
+    - renseignement
+    - drsd
   # Écoles et organismes de formation qui publient des offres d'alternance.
   ecoles:
     - kaischool

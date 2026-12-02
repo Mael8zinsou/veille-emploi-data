@@ -249,6 +249,10 @@ def enregistrer_offres(base: Base, offres: list[Offre], le: datetime | None = No
 def signaux_offre(o: Offre) -> list[str]:
     """Signaux sans effet sur la note, affichés avec l'offre (Telegram, onglet Veille)."""
     signaux = []
+    if o.date_publication:
+        signaux.append(f"publiée le {o.date_publication[8:10]}/{o.date_publication[5:7]}")
+    if o.nationalite_restreinte:
+        signaux.append("nationalité française probable (défense, renseignement) : à vérifier")
     if o.permis_exige:
         signaux.append("permis B exigé")
     if o.via_cabinet:
