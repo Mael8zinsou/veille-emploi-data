@@ -29,6 +29,11 @@ def classer(nom: str, employeurs: Employeurs, delegue_par_ecole: bool = False) -
     return TypeEmployeur.FINAL
 
 
+def nationalite_restreinte(nom: str, employeurs: Employeurs) -> bool:
+    """Défense, renseignement, souveraineté : poste souvent fermé aux contractuels étrangers."""
+    return bool(premier_motif(normaliser(nom), employeurs.nationalite_restreinte))
+
+
 def est_cabinet(nom: str, employeurs: Employeurs) -> bool:
     """Cabinet de recrutement qui publie pour un client (signalé, sans pénalité)."""
     return bool(premier_motif(normaliser(nom), employeurs.cabinets))

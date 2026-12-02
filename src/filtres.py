@@ -36,6 +36,7 @@ def normaliser_offre(o: Offre, config: Config, delegue_par_ecole: bool = False) 
         texte = experience.annees_requises("", o.description)
         o.annees_texte = texte if texte is not None and texte >= 3 and texte > o.experience_annees else None
     o.via_cabinet = employeurs.est_cabinet(o.entreprise, config.filtres.employeurs)
+    o.nationalite_restreinte = employeurs.nationalite_restreinte(o.entreprise, config.filtres.employeurs)
     o.permis_exige = permis_exige(f"{o.titre}. {o.description}", config)
     o.lettre_demandee = lettre_demandee(o.description)
     return o
