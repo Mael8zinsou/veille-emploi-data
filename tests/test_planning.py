@@ -46,7 +46,8 @@ def test_intervalles(config):
               "hellowork": MARDI_HIVER_10H - timedelta(minutes=t["hellowork"].intervalle_minutes + 5),
               "adzuna": MARDI_HIVER_10H - timedelta(minutes=t["adzuna"].intervalle_minutes - 60),
               "service_public": MARDI_HIVER_10H - timedelta(minutes=t["service_public"].intervalle_minutes - 1),
-              "la_bonne_alternance": MARDI_HIVER_10H - timedelta(minutes=t["la_bonne_alternance"].intervalle_minutes - 1)}
+              "la_bonne_alternance": MARDI_HIVER_10H - timedelta(minutes=t["la_bonne_alternance"].intervalle_minutes - 1),
+              "totalenergies": MARDI_HIVER_10H - timedelta(minutes=t["totalenergies"].intervalle_minutes - 1)}
     p = plan(config, MARDI_HIVER_10H, succes)
     assert p.sources == ["hellowork"]
     assert "france_travail" in p.raisons and "adzuna" in p.raisons

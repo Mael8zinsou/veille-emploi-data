@@ -6,6 +6,7 @@ actives:
   hellowork: true
   service_public: true
   la_bonne_alternance: true
+  totalenergies: true
 
 france_travail:
   # Fenêtre de recherche : les offres créées depuis N jours (le dédoublonnage écarte le déjà vu).
@@ -100,3 +101,9 @@ la_bonne_alternance:
   # Copies d'offres de sources déjà interrogées directement : ignorées (doublons sous la
   # raison sociale de l'employeur).
   partenaires_exclus: [France Travail, Hellowork]
+
+totalenergies:
+  # Postes « Débutant » du site carrières (découverte du 02/12) : contrats de
+  # professionnalisation de 12 mois pour jeunes diplômés, absents des autres sources.
+  recherches: [débutant data, débutant IA, débutant analyst, débutant reporting]
+  delai_secondes: 2

@@ -241,6 +241,11 @@ class LaBonneAlternance(_Strict):
     partenaires_exclus: list[str] = []
 
 
+class TotalEnergies(_Strict):
+    recherches: list[str]
+    delai_secondes: float = Field(ge=0.5)
+
+
 class Sources(_Strict):
     actives: dict[str, bool]
     france_travail: FranceTravail
@@ -248,6 +253,7 @@ class Sources(_Strict):
     hellowork: HelloWork
     service_public: ServicePublic
     la_bonne_alternance: LaBonneAlternance
+    totalenergies: TotalEnergies
 
 
 # --------------------------------------------------------------------------- notation

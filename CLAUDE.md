@@ -15,7 +15,8 @@
 >   souvent des lancements, inutilisable seul pour des alertes.
 > * Contrat des sources v2 : `NOM` + `fetch(ctx: Contexte) -> list[Offre]` (src/sources/__init__.py).
 > * Sources actives : france_travail, adzuna, hellowork, service_public (flux RSS Talentsoft,
->   PR #14), la_bonne_alternance (PR #15). Route B (entreprises cibles ajoutées au suivi) vérifiée
+>   PR #14), la_bonne_alternance (PR #15), totalenergies (postes « Débutant » du site carrières,
+>   contrats de professionnalisation de 12 mois présentés en CDD, 02/12). Route B (entreprises cibles ajoutées au suivi) vérifiée
 >   en réel le 28/10 : 5 ajouts par jour.
 > * Base SQLite en schéma 3 (PR du 28/10) : colonnes `cle_souple` (titre sans H/F, CDI, code
 >   final), `empreinte` (employeur + 500 premiers caractères de la description, si ≥ 200) et
