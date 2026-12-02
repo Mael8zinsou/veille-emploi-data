@@ -110,6 +110,9 @@ class CertificationExigee(_Strict):
 
 class Filtres(_Strict):
     fraicheur_max_jours: int = Field(ge=1, le=60)
+    sources_publiques: list[str] = []
+    fraicheur_max_jours_public: int = Field(default=45, ge=1, le=120)
+    date_limite_min_jours: int = Field(default=0, ge=0, le=30)
     duree_min_mois: int = Field(ge=0, le=36)
     certification_exigee: CertificationExigee
     lieux: Lieux

@@ -161,7 +161,7 @@ def _a_completer(o: Offre, ctx: Contexte) -> bool:
     if famille is None:
         return False
     if o.date_publication:
-        limite = ctx.maintenant_utc.date() - timedelta(days=ctx.config.filtres.fraicheur_max_jours)
+        limite = ctx.maintenant_utc.date() - timedelta(days=ctx.config.filtres.fraicheur_max_jours_public)
         if date.fromisoformat(o.date_publication) < limite:
             return False
     return True

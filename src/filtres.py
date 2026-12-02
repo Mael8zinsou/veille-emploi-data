@@ -138,13 +138,22 @@ def motif_de_rejet(o: Offre, config: Config, aujourdhui: date) -> tuple[Motif, s
     if (o.contrat in (Contrat.CDD, Contrat.INTERIM) and o.duree_mois is not None
             and o.duree_mois < f.duree_min_mois):
         return Motif.DUREE_TROP_COURTE, f"{o.duree_mois} mois"
+    publique = o.source in f.sources_publiques
     if o.date_publication:
         try:
             age = (aujourdhui - date.fromisoformat(o.date_publication[:10])).days
         except ValueError:
             age = None
-        if age is not None and age > f.fraicheur_max_jours:
+        plafond = f.fraicheur_max_jours_public if publique else f.fraicheur_max_jours
+        if age is not None and age > plafond:
             return Motif.TROP_ANCIENNE, f"{age} jours"
+    if publique and o.candidature and o.candidature.date_limite:
+        try:
+            reste = (date.fromisoformat(o.candidature.date_limite[:10]) - aujourdhui).days
+        except ValueError:
+            reste = None
+        if reste is not None and reste < f.date_limite_min_jours:
+            return Motif.DATE_LIMITE_PROCHE, f"{reste} jours"
     return None
 
 
