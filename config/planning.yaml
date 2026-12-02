@@ -14,6 +14,7 @@ taches:
   adzuna: {intervalle_minutes: 1380}    # une fois par jour (quota)
   service_public: {intervalle_minutes: 110}   # flux Numérique : moins d'une journée d'historique
   la_bonne_alternance: {intervalle_minutes: 480}
+  totalenergies: {intervalle_minutes: 470}   # trois fois par jour : quelques offres par semaine
 
 envois:
   resume_quotidien_heure: 18

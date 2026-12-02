@@ -6,7 +6,16 @@ import requests
 
 from src.filtres import normaliser_offre
 from src.models import Contrat, Fil
-from src.sources import Contexte, SourceIndisponible, adzuna, france_travail, hellowork, la_bonne_alternance, service_public
+from src.sources import (
+    Contexte,
+    SourceIndisponible,
+    adzuna,
+    france_travail,
+    hellowork,
+    la_bonne_alternance,
+    service_public,
+    totalenergies,
+)
 from tests.conftest import FausseSession, Reponse, fixture_json, fixture_texte, offre
 
 MAINTENANT = datetime(2026, 10, 26, 9, 0)
@@ -344,3 +353,34 @@ def test_lba_indisponible(config, cle_lba):
 def test_lba_reponse_illisible(config, cle_lba):
     with pytest.raises(SourceIndisponible):
         la_bonne_alternance.fetch(ctx(config, lambda m, u, k: Reponse(text="<html>")))
+
+
+# --------------------------------------------------------------------------- TotalEnergies
+
+def test_totalenergies_lecture():
+    offres = totalenergies.lire_page(fixture_texte("totalenergies/debutant_data.html"))
+    assert [o.id_source for o in offres] == ["85164", "86231"]          # l'offre du Canada est écartée
+    o, finance = offres
+    assert o.titre == "Ingénieur Data Solaire et IA débutant H/F" and o.entreprise == "TotalEnergies OneTech"
+    assert o.date_publication == "2026-11-26" and o.contrat_brut == "CDD - 12 Mois"
+    assert o.url.endswith("/85164") and "titre de séjour" in o.description.lower()
+    assert finance.entreprise == "TotalEnergies (ELF EXPLORATION PRODUCTION)"
+    assert finance.titre == "Assistant(e) data & reporting finance débutant(e) H/F"
+
+
+def test_totalenergies_normalisee_en_cdd_emploi(config):
+    o = normaliser_offre(totalenergies.lire_page(fixture_texte("totalenergies/debutant_data.html"))[0], config)
+    assert o.contrat == Contrat.CDD and o.fil == Fil.EMPLOI and o.duree_mois == 12
+
+
+def test_totalenergies_fetch_sans_doublon(config):
+    page = fixture_texte("totalenergies/debutant_data.html")
+    c = ctx(config, lambda m, u, k: Reponse(200, text=page))
+    offres = totalenergies.fetch(c)
+    assert len(offres) == 2 and len(c.session.appels) == len(config.sources.totalenergies.recherches)
+    assert "d%C3%A9butant" in c.session.appels[0][1]
+
+
+def test_totalenergies_injoignable(config):
+    with pytest.raises(SourceIndisponible):
+        totalenergies.fetch(ctx(config, lambda m, u, k: Reponse(503, text="")))

@@ -38,12 +38,14 @@ from src.sources import (
     hellowork,
     la_bonne_alternance,
     service_public,
+    totalenergies,
 )
 from src.utils.http import build_session
 
 logger = logging.getLogger("veille")
 
-SOURCES = {m.NOM: m.fetch for m in (france_travail, adzuna, hellowork, service_public, la_bonne_alternance)}
+SOURCES = {m.NOM: m.fetch for m in (france_travail, adzuna, hellowork, service_public,
+                                         la_bonne_alternance, totalenergies)}
 
 
 @dataclass
